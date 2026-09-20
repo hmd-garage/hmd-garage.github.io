@@ -3344,6 +3344,107 @@ const syncAgoTxt = (ts, now) => {
   return "قبل " + Math.round(m / 60) + " س";
 };
 
+function isoToDayKey(iso) {
+  if (!iso) return "";
+  const s = String(iso);
+  if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+  const d = new Date(s);
+  return isNaN(d) ? "" : dayKey(d);
+}
+function isoToTime(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (isNaN(d)) return "";
+  let hh = d.getHours();
+  const mm = d.getMinutes() < 10 ? "0" + d.getMinutes() : "" + d.getMinutes();
+  const ap = hh >= 12 ? "\u0645" : "\u0635";
+  hh = hh % 12 || 12;
+  return hh + ":" + mm + " " + ap;
+}
+// Which cars "came in" on a given day? A car counts when it was registered
+// that day, or when it has a service / inspection / invoice dated that day.
+function carsInOnDay(db, key) {
+  const cars = db.cars || [], services = db.services || [],
+        inspections = db.inspections || [], invoices = db.invoices || [];
+  const hits = {};
+  const mark = (plate, kind, stamp) => {
+    if (!plate) return;
+    if (!hits[plate]) hits[plate] = { plate, kinds: {}, stamp: stamp || "" };
+    hits[plate].kinds[kind] = true;
+    if (stamp && (!hits[plate].stamp || stamp < hits[plate].stamp)) hits[plate].stamp = stamp;
+  };
+  cars.forEach((c) => { if (isoToDayKey(c.createdAt) === key) mark(c.id || c.plate, "new", c.createdAt); });
+  services.forEach((s) => { if (isoToDayKey(s.date) === key) mark(s.plate, s.status === "completed" ? "done" : "work", s.updatedAt); });
+  inspections.forEach((i) => { if (isoToDayKey(i.date) === key) mark(i.plate, "insp", i.sentAt || i.updatedAt); });
+  invoices.forEach((v) => { if (isoToDayKey(v.date) === key) mark(v.plate, "inv", v.createdAt); });
+  const byPlate = {};
+  cars.forEach((c) => { byPlate[c.id || c.plate] = c; });
+  return Object.keys(hits).map((pl) => {
+    const car = byPlate[pl] || null, k = hits[pl].kinds;
+    let status = "\u0628\u0627\u0644\u0627\u0646\u062a\u0638\u0627\u0631", tone = "amber";
+    if (k.inv) { status = "\u0645\u0641\u0648\u062a\u0631\u0629"; tone = "teal"; }
+    else if (k.done) { status = "\u062e\u0644\u0635\u062a"; tone = "green"; }
+    else if (k.work || k.insp) { status = "\u062a\u062d\u062a \u0627\u0644\u0641\u062d\u0635"; tone = "amber"; }
+    else if (k.new) { status = "\u062f\u0634\u062a \u0627\u0644\u064a\u0648\u0645"; tone = "steel"; }
+    return {
+      plate: pl, car, status, tone, isNew: !!k.new,
+      time: isoToTime(hits[pl].stamp),
+      owner: car ? car.ownerName : "",
+      model: car ? [car.make, car.model].filter(Boolean).join(" ") : ""
+    };
+  }).sort((a, b) => (a.time || "~").localeCompare(b.time || "~"));
+}
+function TodayCars({ db, onOpen, showRevenue, revenueToday }) {
+  const todayKey = dayKey(new Date());
+  const [dayPick, setDayPick] = React.useState(todayKey);
+  const list = carsInOnDay(db, dayPick);
+  const isToday = dayPick === todayKey;
+  const toneBg = { amber: "var(--amber-bg)", teal: "#EAF0F1", green: "#E6F4EC", steel: "#EEF1F3" };
+  const toneFg = { amber: "var(--amber-dark)", teal: "var(--teal)", green: "#2F7D53", steel: "#4A5A66" };
+  return h("div", { className: "rounded-xl border p-4 md:p-5 mb-6", style: { background: "var(--surface)", borderColor: "var(--border)" } },
+    h("div", { className: "flex flex-wrap items-center justify-between gap-3 mb-4" },
+      h("div", null,
+        h("div", { className: "font-display font-black text-lg flex items-center gap-2" },
+          I.car, isToday ? "\u0633\u064a\u0627\u0631\u0627\u062a \u0627\u0644\u064a\u0648\u0645" : "\u0633\u064a\u0627\u0631\u0627\u062a \u064a\u0648\u0645 " + dayPick),
+        h("div", { className: "text-sm", style: { color: "var(--ink-soft)" } },
+          list.length === 0 ? "\u0645\u0627 \u062f\u0634\u0651\u062a \u0648\u0644\u0627 \u0633\u064a\u0627\u0631\u0629 \u0628\u0639\u062f"
+            : list.length + " \u0633\u064a\u0627\u0631\u0629 \u062f\u0634\u0651\u062a")),
+      h("div", { className: "flex items-center gap-2" },
+        showRevenue && h("div", { className: "text-right", style: { lineHeight: 1.2 } },
+          h("div", { className: "text-xs", style: { color: "var(--ink-soft)" } }, "\u0625\u064a\u0631\u0627\u062f \u0627\u0644\u064a\u0648\u0645"),
+          h("div", { className: "font-display font-black", style: { fontSize: 17 } }, kwd(revenueToday))),
+        h("input", { type: "date", value: dayPick, max: todayKey, onChange: (e) => setDayPick(e.target.value || todayKey),
+          className: "rounded-lg border px-2 py-1.5 text-sm outline-none bg-white",
+          style: { borderColor: "var(--border)", color: "var(--ink)", fontFamily: "Tajawal", fontWeight: 700 } }))),
+    h("div", { className: "grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4" },
+      h("div", { className: "rounded-lg p-3 text-center", style: { background: "var(--bg)" } },
+        h("div", { className: "font-display font-black", style: { fontSize: 24 } }, list.length),
+        h("div", { className: "text-xs", style: { color: "var(--ink-soft)" } }, "\u062f\u0634\u0651\u062a")),
+      h("div", { className: "rounded-lg p-3 text-center", style: { background: "var(--bg)" } },
+        h("div", { className: "font-display font-black", style: { fontSize: 24 } }, list.filter((x) => x.isNew).length),
+        h("div", { className: "text-xs", style: { color: "var(--ink-soft)" } }, "\u0639\u0645\u0644\u0627\u0621 \u062c\u062f\u062f")),
+      h("div", { className: "rounded-lg p-3 text-center", style: { background: "var(--bg)" } },
+        h("div", { className: "font-display font-black", style: { fontSize: 24 } }, list.filter((x) => x.tone === "amber").length),
+        h("div", { className: "text-xs", style: { color: "var(--ink-soft)" } }, "\u0642\u064a\u062f \u0627\u0644\u0639\u0645\u0644")),
+      h("div", { className: "rounded-lg p-3 text-center", style: { background: "var(--bg)" } },
+        h("div", { className: "font-display font-black", style: { fontSize: 24 } }, list.filter((x) => x.tone === "teal" || x.tone === "green").length),
+        h("div", { className: "text-xs", style: { color: "var(--ink-soft)" } }, "\u062e\u0644\u0635\u062a"))),
+    list.length === 0
+      ? h("div", { className: "text-center text-sm py-6", style: { color: "var(--ink-soft)" } },
+          "\u0645\u0627 \u0641\u064a\u0647 \u062d\u0631\u0643\u0629 \u0628\u0647\u0627\u0644\u064a\u0648\u0645.")
+      : h("div", { className: "space-y-2" }, list.map((r) => h("button", {
+          key: r.plate, onClick: () => onOpen && r.car && onOpen(r.car),
+          className: "w-full flex items-center gap-3 rounded-lg border p-2.5 text-right",
+          style: { borderColor: "var(--border)", background: "var(--surface)", cursor: r.car ? "pointer" : "default" } },
+          h(PlateChip, { plate: r.plate }),
+          h("div", { style: { flex: 1, minWidth: 0 } },
+            h("div", { className: "font-bold text-sm", style: { whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" } },
+              r.model || "\u2014"),
+            h("div", { className: "text-xs", style: { color: "var(--ink-soft)" } }, r.owner || "")),
+          r.time && h("span", { className: "text-xs", style: { color: "var(--ink-soft)", flexShrink: 0 } }, r.time),
+          h("span", { className: "text-xs font-bold rounded-full px-2.5 py-1", style: { background: toneBg[r.tone], color: toneFg[r.tone], flexShrink: 0 } }, r.status))))
+  );
+}
 function App() {
   const [db, setDb] = useState(null);
   const [, __setLangTick] = useState(0);
@@ -3622,6 +3723,12 @@ function App() {
     const legacy = !i.payments && i.paid && thisMonth(i.date) ? invTotals(i).total : 0;
     return s + pays + legacy;
   }, 0);
+  const __todayKey = dayKey(new Date());
+  const revenueToday = customerInvoices.reduce((s, i) => {
+    const pays = (i.payments || []).filter((p) => p.date && isoToDayKey(p.date) === __todayKey).reduce((a, p) => a + (Number(p.amount) || 0), 0);
+    const legacy = !i.payments && i.paid && isoToDayKey(i.date) === __todayKey ? invTotals(i).total : 0;
+    return s + pays + legacy;
+  }, 0);
   const pendingReports = inspections.filter((i) => i.reportStatus === "sent").length;
   const unpaid = customerInvoices.filter((i) => !paidInfo(i).full && invTotals(i).total > 0);
   const unpaidSum = unpaid.reduce((s, i) => s + paidInfo(i).remaining, 0);
@@ -3757,7 +3864,7 @@ function App() {
     } }), /* @__PURE__ */ React.createElement("button", { onClick: () => setRole(null), title: "\u062A\u0628\u062F\u064A\u0644 \u0627\u0644\u0648\u0627\u062C\u0647\u0629", style: { display: "flex", alignItems: "center", gap: 6, marginInlineStart: 4, padding: "8px 10px", borderRadius: 8, fontSize: 15, fontWeight: 700, border: "none", background: "transparent", cursor: "pointer", color: "rgba(255,255,255,.5)", flexShrink: 0, whiteSpace: "nowrap" } }, I.lock, /* @__PURE__ */ React.createElement("span", { className: "hidden md:inline" }, ROLES[role].label)))));
   }
   function Dashboard() {
-    return /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { className: "mb-6" }, /* @__PURE__ */ React.createElement("h1", { className: "font-display font-black text-2xl" }, "\u0644\u0648\u062D\u0629 \u0627\u0644\u062A\u062D\u0643\u0645"), /* @__PURE__ */ React.createElement("p", { className: "text-sm", style: { color: "var(--ink-soft)" } }, "\u0646\u0638\u0631\u0629 \u0639\u0627\u0645\u0629 \u0639\u0644\u0649 \u062D\u0631\u0643\u0629 \u0627\u0644\u0643\u0631\u0627\u062C")), /* @__PURE__ */ React.createElement("div", { className: "grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-8" }, /* @__PURE__ */ React.createElement(Stat, { label: "\u0627\u0644\u0633\u064A\u0627\u0631\u0627\u062A \u0627\u0644\u0645\u0633\u062C\u0644\u0629", value: cars.length, icon: I.car, accent: "#33404A" }), /* @__PURE__ */ React.createElement(Stat, { label: "\u0639\u0645\u0644\u064A\u0627\u062A \u062C\u0627\u0631\u064A\u0629", value: activeSvcs.length, icon: I.clock, accent: "#E8871E" }), /* @__PURE__ */ React.createElement(Stat, { label: "\u0625\u064A\u0631\u0627\u062F \u0627\u0644\u0634\u0647\u0631 (\u0645\u062F\u0641\u0648\u0639)", value: kwd(revenueMonth), icon: I.money, accent: "#2C6E76" }), /* @__PURE__ */ React.createElement(Stat, { label: "\u0641\u0648\u0627\u062A\u064A\u0631 \u063A\u064A\u0631 \u0645\u062F\u0641\u0648\u0639\u0629", value: unpaid.length, sub: unpaid.length > 0 ? kwd(unpaidSum) : null, icon: I.receipt, accent: "#BE5136" })), /* @__PURE__ */ React.createElement("div", { className: "rounded-xl border", style: { background: "var(--surface)", borderColor: "var(--border)" } }, /* @__PURE__ */ React.createElement("div", { className: "px-5 py-4 border-b", style: { borderColor: "var(--border)" } }, /* @__PURE__ */ React.createElement("h2", { className: "font-display font-black" }, "\u0622\u062E\u0631 \u0627\u0644\u062D\u0631\u0643\u0627\u062A")), recent.length === 0 ? /* @__PURE__ */ React.createElement("div", { className: "px-5 py-10 text-center text-sm", style: { color: "var(--ink-soft)" } }, "\u0644\u0627 \u062A\u0648\u062C\u062F \u062D\u0631\u0643\u0627\u062A \u0628\u0639\u062F.") : recent.map((a, idx) => /* @__PURE__ */ React.createElement(
+    return /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { className: "mb-6" }, /* @__PURE__ */ React.createElement("h1", { className: "font-display font-black text-2xl" }, "\u0644\u0648\u062D\u0629 \u0627\u0644\u062A\u062D\u0643\u0645"), /* @__PURE__ */ React.createElement("p", { className: "text-sm", style: { color: "var(--ink-soft)" } }, "\u0646\u0638\u0631\u0629 \u0639\u0627\u0645\u0629 \u0639\u0644\u0649 \u062D\u0631\u0643\u0629 \u0627\u0644\u0643\u0631\u0627\u062C")), h(TodayCars, { db, showRevenue: true, revenueToday, onOpen: (c) => { setSelPlate(c.id); setView("carDetail"); } }), /* @__PURE__ */ React.createElement("div", { className: "grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-8" }, /* @__PURE__ */ React.createElement(Stat, { label: "\u0627\u0644\u0633\u064A\u0627\u0631\u0627\u062A \u0627\u0644\u0645\u0633\u062C\u0644\u0629", value: cars.length, icon: I.car, accent: "#33404A" }), /* @__PURE__ */ React.createElement(Stat, { label: "\u0639\u0645\u0644\u064A\u0627\u062A \u062C\u0627\u0631\u064A\u0629", value: activeSvcs.length, icon: I.clock, accent: "#E8871E" }), /* @__PURE__ */ React.createElement(Stat, { label: "\u0625\u064A\u0631\u0627\u062F \u0627\u0644\u0634\u0647\u0631 (\u0645\u062F\u0641\u0648\u0639)", value: kwd(revenueMonth), icon: I.money, accent: "#2C6E76" }), /* @__PURE__ */ React.createElement(Stat, { label: "\u0641\u0648\u0627\u062A\u064A\u0631 \u063A\u064A\u0631 \u0645\u062F\u0641\u0648\u0639\u0629", value: unpaid.length, sub: unpaid.length > 0 ? kwd(unpaidSum) : null, icon: I.receipt, accent: "#BE5136" })), /* @__PURE__ */ React.createElement("div", { className: "rounded-xl border", style: { background: "var(--surface)", borderColor: "var(--border)" } }, /* @__PURE__ */ React.createElement("div", { className: "px-5 py-4 border-b", style: { borderColor: "var(--border)" } }, /* @__PURE__ */ React.createElement("h2", { className: "font-display font-black" }, "\u0622\u062E\u0631 \u0627\u0644\u062D\u0631\u0643\u0627\u062A")), recent.length === 0 ? /* @__PURE__ */ React.createElement("div", { className: "px-5 py-10 text-center text-sm", style: { color: "var(--ink-soft)" } }, "\u0644\u0627 \u062A\u0648\u062C\u062F \u062D\u0631\u0643\u0627\u062A \u0628\u0639\u062F.") : recent.map((a, idx) => /* @__PURE__ */ React.createElement(
       "button",
       {
         key: idx,
@@ -3781,7 +3888,7 @@ function App() {
   }
   function ReceptionSearch() {
     const results = search.trim() ? filteredCars.slice(0, 6) : [];
-    return /* @__PURE__ */ React.createElement("div", { style: { maxWidth: 600, margin: "0 auto" }, className: "py-6 md:py-10" }, /* @__PURE__ */ React.createElement("div", { className: "text-center mb-6" }, /* @__PURE__ */ React.createElement("div", { style: { width: 56, height: 56, margin: "0 auto 12px", borderRadius: 16, display: "flex", alignItems: "center", justifyContent: "center", background: "var(--amber-bg)", color: "var(--amber-dark)" } }, I.search), /* @__PURE__ */ React.createElement("h1", { className: "font-display font-black text-2xl" }, "\u0627\u0633\u062A\u0642\u0628\u0627\u0644 \u0633\u064A\u0627\u0631\u0629"), /* @__PURE__ */ React.createElement("p", { className: "text-sm", style: { color: "var(--ink-soft)" } }, "\u0627\u0643\u062A\u0628 \u0631\u0642\u0645 \u0627\u0644\u0644\u0648\u062D\u0629 \u0623\u0648 \u0627\u0633\u0645 \u0627\u0644\u0645\u0627\u0644\u0643 \u0644\u0639\u0631\u0636 \u0645\u0644\u0641 \u0627\u0644\u0633\u064A\u0627\u0631\u0629")), /* @__PURE__ */ React.createElement("div", { style: { position: "relative" } }, /* @__PURE__ */ React.createElement("span", { style: { position: "absolute", top: "50%", transform: "translateY(-50%)", right: 16, color: "var(--ink-soft)" } }, I.search), /* @__PURE__ */ React.createElement(TInput, { autoFocus: true, value: search, onChange: (e) => setSearch(e.target.value), placeholder: "\u0631\u0642\u0645 \u0627\u0644\u0644\u0648\u062D\u0629...", className: "text-lg", style: { paddingRight: 44, paddingTop: 14, paddingBottom: 14 } })), search.trim() && /* @__PURE__ */ React.createElement("div", { className: "mt-2 rounded-xl border", style: { borderColor: "var(--border)", background: "var(--surface)", overflow: "hidden" } }, results.length === 0 ? /* @__PURE__ */ React.createElement("div", { className: "px-4 py-5 text-sm text-center", style: { color: "var(--ink-soft)" } }, "\u0645\u0627 \u0641\u064A\u0647 \u0633\u064A\u0627\u0631\u0629 \u0628\u0647\u0627\u0644\u0631\u0642\u0645 \u2014 ", /* @__PURE__ */ React.createElement("button", { onClick: () => setCarModal({ mode: "add" }), style: { fontWeight: 700, color: "var(--teal)", background: "none", border: "none", cursor: "pointer", textDecoration: "underline" } }, "\u0633\u062C\u0651\u0644\u0647\u0627 \u0643\u0633\u064A\u0627\u0631\u0629 \u062C\u062F\u064A\u062F\u0629")) : results.map((c) => {
+    return /* @__PURE__ */ React.createElement("div", { style: { maxWidth: 600, margin: "0 auto" }, className: "py-6 md:py-10" }, h(TodayCars, { db, showRevenue: false, revenueToday: 0, onOpen: (c) => { setSelPlate(c.id); setView("carDetail"); } }), /* @__PURE__ */ React.createElement("div", { className: "text-center mb-6" }, /* @__PURE__ */ React.createElement("div", { style: { width: 56, height: 56, margin: "0 auto 12px", borderRadius: 16, display: "flex", alignItems: "center", justifyContent: "center", background: "var(--amber-bg)", color: "var(--amber-dark)" } }, I.search), /* @__PURE__ */ React.createElement("h1", { className: "font-display font-black text-2xl" }, "\u0627\u0633\u062A\u0642\u0628\u0627\u0644 \u0633\u064A\u0627\u0631\u0629"), /* @__PURE__ */ React.createElement("p", { className: "text-sm", style: { color: "var(--ink-soft)" } }, "\u0627\u0643\u062A\u0628 \u0631\u0642\u0645 \u0627\u0644\u0644\u0648\u062D\u0629 \u0623\u0648 \u0627\u0633\u0645 \u0627\u0644\u0645\u0627\u0644\u0643 \u0644\u0639\u0631\u0636 \u0645\u0644\u0641 \u0627\u0644\u0633\u064A\u0627\u0631\u0629")), /* @__PURE__ */ React.createElement("div", { style: { position: "relative" } }, /* @__PURE__ */ React.createElement("span", { style: { position: "absolute", top: "50%", transform: "translateY(-50%)", right: 16, color: "var(--ink-soft)" } }, I.search), /* @__PURE__ */ React.createElement(TInput, { autoFocus: true, value: search, onChange: (e) => setSearch(e.target.value), placeholder: "\u0631\u0642\u0645 \u0627\u0644\u0644\u0648\u062D\u0629...", className: "text-lg", style: { paddingRight: 44, paddingTop: 14, paddingBottom: 14 } })), search.trim() && /* @__PURE__ */ React.createElement("div", { className: "mt-2 rounded-xl border", style: { borderColor: "var(--border)", background: "var(--surface)", overflow: "hidden" } }, results.length === 0 ? /* @__PURE__ */ React.createElement("div", { className: "px-4 py-5 text-sm text-center", style: { color: "var(--ink-soft)" } }, "\u0645\u0627 \u0641\u064A\u0647 \u0633\u064A\u0627\u0631\u0629 \u0628\u0647\u0627\u0644\u0631\u0642\u0645 \u2014 ", /* @__PURE__ */ React.createElement("button", { onClick: () => setCarModal({ mode: "add" }), style: { fontWeight: 700, color: "var(--teal)", background: "none", border: "none", cursor: "pointer", textDecoration: "underline" } }, "\u0633\u062C\u0651\u0644\u0647\u0627 \u0643\u0633\u064A\u0627\u0631\u0629 \u062C\u062F\u064A\u062F\u0629")) : results.map((c) => {
       const ls = carServices(c.id)[0];
       return /* @__PURE__ */ React.createElement("button", { key: c.id, onClick: () => {
         setSelPlate(c.id);
