@@ -990,17 +990,154 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     "مسح كل البيانات (بدء من جديد)": "Erase all data (start fresh)",
     "بينمسح كل السيارات والصيانة والفحوصات والفواتير وملفات العملاء من Dropbox — يعني الموقع يرجع فاضي مثل أول مرة. كلمات السر واسم الكراج بيظلون. ما ينرجع بعد التأكيد — متأكد؟": "This erases every car, service, inspection, invoice and the customer files on Dropbox — the site goes back to empty, like the first time. Passwords and the garage name stay. This cannot be undone — are you sure?",
     "تم مسح كل البيانات — الموقع جاهز من جديد": "All data erased — the site is ready to start fresh",
-    "لا يوجد": "None", " د.ك": " KD", "د.ك": "KD"
+    "لا يوجد": "None", " د.ك": " KD", "د.ك": "KD",
+    // added: reports, expenses, bookings, Dropbox, data management
+    " بند جديد": " New item",
+    "(حالياً": "(currently",
+    " (حالياً ": " (currently ",
+    "حجز · محصّل": "booking(s) · collected",
+    "سيارة مباعة بالفترة": "car(s) sold in this period",
+    "موقوف": "paused",
+    "% من المفوتر": "% of invoiced",
+    "من المفوتر": "of invoiced",
+    "سيارة دشّت": "car(s) checked in",
+    "ما دشّت ولا سيارة بعد": "No cars checked in yet",
+    "فاتورة": "invoice(s)",
+    "أقل من 30 يوم": "Under 30 days",
+    "31 – 60 يوم": "31 – 60 days",
+    "61 – 90 يوم": "61 – 90 days",
+    "أكثر من 90 يوم": "Over 90 days",
+    "Excel ملوّن": "Colored Excel",
+    "شهري ثابت": "Fixed monthly",
+    "الإجمالي المستحق:": "Total due:",
+    "سطحة وسيارات بديلة": "Tow truck & courtesy cars",
+    "بند جديد": "New item",
+    "«شهري ثابت» يتكرر كل شهر من تاريخ البداية · «سنوي» و«مرة واحدة» ينحسبون بالشهر اللي فيه تاريخهم · الإيقاف المؤقت يوقف احتسابه بدون ما يمسحه.": "“Fixed monthly” repeats every month from its start date · “Yearly” and “One-time” count in the month of their date · Pausing stops it from being counted without deleting it.",
+    "يناير": "January",
+    "فبراير": "February",
+    "مارس": "March",
+    "أبريل": "April",
+    "مايو": "May",
+    "يونيو": "June",
+    "يوليو": "July",
+    "أغسطس": "August",
+    "سبتمبر": "September",
+    "أكتوبر": "October",
+    "نوفمبر": "November",
+    "ديسمبر": "December",
+    "الأحد": "Sunday",
+    "الإثنين": "Monday",
+    "الثلاثاء": "Tuesday",
+    "الأربعاء": "Wednesday",
+    "الخميس": "Thursday",
+    "الجمعة": "Friday",
+    "السبت": "Saturday",
+    "أعلى العملاء": "Top customers",
+    "أعمار الذمم (كل الفواتير غير المسددة)": "Receivables aging (all unpaid invoices)",
+    "أكثر الخدمات وقطع الغيار": "Top services & parts",
+    "إجمالي المفوتر": "Total invoiced",
+    "إيجار": "Rent",
+    "مخزن": "Storeroom",
+    "رواتب": "Salaries",
+    "كهرباء وماء": "Electricity & water",
+    "مشتريات ومخزون": "Purchases & stock",
+    "معدات وصيانة": "Equipment & maintenance",
+    "تسويق": "Marketing",
+    "رخص ورسوم": "Licenses & fees",
+    "وقود ومواصلات": "Fuel & transport",
+    "إيجار ومخزن ورواتب وغيرها": "Rent, storeroom, salaries and more",
+    "إيراد اليوم": "Today's revenue",
+    "إيقاف": "Pause",
+    "إيقاف مؤقت": "Pause",
+    "استرجاع نسخة": "Restore backup",
+    "اسم البند (مثال: إيجار الكراج)": "Item name (e.g. garage rent)",
+    "اضغط زر الربط تحت ثم Allow — وهذا كل شي. بعدها كل الأجهزة تشوف نفس البيانات والصور تلقائياً.": "Press the connect button below, then Allow — that's it. After that every device sees the same data and photos automatically.",
+    "الإيجار والمخزن والرواتب وأي بند ثاني — تنحسب تلقائياً بالميزانية الشهرية والسنوية": "Rent, storeroom, salaries and any other item — counted automatically in the monthly and yearly budget",
+    "ضيف الإيجار والمخزن والرواتب وأي مصروف ثاني، وبينحسب بالميزانية تلقائياً.": "Add rent, storeroom, salaries and any other expense, and it is counted in the budget automatically.",
+    "المفتاح محفوظ داخل الموقع — ما تحتاج تغيره. كل جهاز يربط مرة وحدة فقط، وبعدها يظل مربوط.": "The key is stored in the site — no need to change it. Each device connects once and stays connected.",
+    "البند": "Item",
+    "البنود": "Items",
+    "التالي ›": "Next ›",
+    "‹ السابق": "‹ Previous",
+    "التصنيف": "Category",
+    "التكرار": "Frequency",
+    "التلفون": "Phone",
+    "الثابت شهرياً": "Fixed per month",
+    "الخدمة / البيان": "Service / description",
+    "الخصومات": "Discounts",
+    "الذمم (غير محصّل)": "Receivables (uncollected)",
+    "السطحة": "Tow truck",
+    "السيارة البديلة": "Courtesy car",
+    "الصافي الكلي": "Overall net",
+    "العميل": "Customer",
+    "الكل": "All",
+    "اللوحة": "Plate",
+    "المحصّل + الخدمات − المصاريف": "Collected + services − expenses",
+    "المحصّل فعلياً": "Actually collected",
+    "المصاريف": "Expenses",
+    "اليوم": "Today",
+    "بالسنة": "Per year",
+    "بينمسح كل السيارات والصيانة والفحوصات والفواتير والحجوزات وملفات العملاء من Dropbox — يعني الموقع يرجع فاضي مثل أول مرة. متأكد؟": "This erases every car, service, inspection, invoice, booking and the customer files on Dropbox — the site goes back to empty, like the first time. Are you sure?",
+    "تشغيل + سيارات الكراج": "Operations + garage cars",
+    "تغيير دسك فرامل أمامي": "Front brake disc replacement",
+    "تغيير زيت، فلتر زيت": "Oil change, oil filter",
+    "تنتهي اليوم": "Ends today",
+    "جارية الآن": "Active now",
+    "حجوزات ": "Bookings ",
+    "حجوزات السطحة والسيارة البديلة — متى تبدأ ومتى تنتهي، مع تنبيه أول ما تنتهي المدة": "Tow truck and courtesy car bookings — when they start and end, with an alert as soon as the time is up",
+    "خلصت": "Done",
+    "دشّت": "Checked in",
+    "ربط Dropbox": "Connect Dropbox",
+    "رسوم خدمات الشهر": "This month's service fees",
+    "سيارات اليوم": "Today's cars",
+    "صافي التشغيل": "Operating net",
+    "طرق الدفع": "Payment methods",
+    "عدد البنود": "Number of items",
+    "عدّل أي خانة مباشرة — يتحفظ تلقائياً": "Edit any field directly — it saves automatically",
+    "عملاء جدد": "New customers",
+    "ما في إشعارات جديدة 👌": "No new notifications 👌",
+    "ما في بنود بعد": "No items yet",
+    "ما في تحصيل بهذه الفترة.": "No collections in this period.",
+    "ما في حجوزات بهذا اليوم.": "No bookings on this day.",
+    "متأخرة (انتهى وقتها)": "Overdue (time is up)",
+    "متوسط الفاتورة": "Average invoice",
+    "مرة واحدة": "One-time",
+    "مسح كل البيانات": "Erase all data",
+    "مصاريف التشغيل": "Operating expenses",
+    "مصاريف سنة ": "Expenses for ",
+    "مصاريف ": "Expenses ",
+    "مفوترة": "Invoiced",
+    "ملاحظة محاسبية: «المفوتر» يعتمد على تاريخ إصدار الفاتورة، و«المحصّل» يعتمد على تاريخ الدفعة الفعلية — الفرق بينهما هو الذمم المدينة. الفواتير الداخلية (سيارات الكراج) مستثناة من الإيراد": "Accounting note: “Invoiced” uses the invoice issue date and “Collected” uses the actual payment date — the difference is accounts receivable. Internal invoices (garage cars) are excluded from revenue",
+    "ملاحظة:": "Note:",
+    "من تاريخ": "From date",
+    "من فواتير الفترة": "From this period's invoices",
+    "هذا الشهر": "This month",
+    "فواتير الفترة": "Invoices in this period",
+    "قيد العمل": "In progress",
+    "إدارة البيانات (نسخ احتياطي واسترجاع)": "Data management (backup & restore)",
+    "نزّل نسخة احتياطية من كل بيانات الكراج، أو استرجع نسخة قديمة. زر المسح يفضّي الموقع من كل السيارات والفواتير ويمسح ملفات العملاء من Dropbox — استخدمه بحذر.": "Download a backup of all garage data, or restore an older one. The erase button empties the site of every car and invoice and deletes the customer files on Dropbox — use it carefully.",
+    "نزّل نسخة احتياطية": "Download backup",
+    " سيارة مسجلة)": " registered cars)"
   };
   var KEYS = Object.keys(TR).sort(function (a, b) { return b.length - a.length; });
   var AR = /[؀-ۿ]/;
   var rx = new RegExp("(" + KEYS.map(function (k) { return k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ")", "g");
+  // نصوص رسمية ما تنترجم أبداً (اسم الشركة والعنوان على الفواتير)
+  var PROTECT = [
+    "شركة كراج اج ام دي المعتمد لإصلاح ميكانيكا السيارات",
+    "الكويت - شويخ الصناعية - مدخل سوق رامز - شارع اللغمات - مقابل شركة امريكانا"
+  ];
   function partial(s) {
-    return s.replace(rx, function (m, g, off) {
+    var saved = [];
+    PROTECT.forEach(function (p) {
+      if (s.indexOf(p) !== -1) { s = s.split(p).join("\uE000" + saved.length + "\uE001"); saved.push(p); }
+    });
+    s = s.replace(rx, function (m, g, off) {
       var b = s[off - 1], a = s[off + m.length];
       if ((b && AR.test(b) && AR.test(m[0])) || (a && AR.test(a) && AR.test(m[m.length - 1]))) return m;
       return TR[m];
     });
+    return s.replace(/\uE000(\d+)\uE001/g, function (m, i) { return saved[Number(i)]; });
   }
   function trText(s) {
     if (window.__LANG !== "en" || typeof s !== "string" || !AR.test(s)) return s;
@@ -3049,15 +3186,15 @@ function FilesView({ db, dbxConnected, lastFileSync, onOpenSettings, onSync, syn
 
 /* ---------- منطقة الخطر: مسح كل البيانات ---------- */
 function DangerZone({ onReset, onBackup, onImport, count }) {
-  return h("div", { className: "rounded-xl border-2 p-5 mt-8", style: { borderColor: "var(--red)", background: "var(--red-bg)" } },
-    h("h2", { className: "font-display font-black mb-1", style: { color: "var(--red)" } }, "منطقة الخطر — تجربة الموقع"),
-    h("p", { className: "text-sm mb-4", style: { color: "var(--ink)" } },
-      "زر المسح يفضّي الموقع من كل السيارات والصيانة والفحوصات والفواتير وحجوزات السطحة والسيارات البديلة، ويمسح ملفات العملاء من Dropbox — يرجع مثل أول مرة. كلمات السر واسم الكراج ما تتغير.",
+  return h("details", { className: "rounded-xl border p-4 mt-10", style: { borderColor: "var(--border)", background: "var(--surface)" } },
+    h("summary", { className: "font-display font-black text-sm", style: { cursor: "pointer", color: "var(--ink-soft)" } }, "إدارة البيانات (نسخ احتياطي واسترجاع)"),
+    h("p", { className: "text-sm mt-3 mb-4", style: { color: "var(--ink)", lineHeight: 1.8 } },
+      "نزّل نسخة احتياطية من كل بيانات الكراج، أو استرجع نسخة قديمة. زر المسح يفضّي الموقع من كل السيارات والفواتير ويمسح ملفات العملاء من Dropbox — استخدمه بحذر.",
       count ? h("span", { className: "font-bold" }, " (حالياً ", count, " سيارة مسجلة)") : null),
     h("div", { className: "flex flex-wrap gap-2" },
-      h(Btn, { variant: "ghost", onClick: onBackup }, I.download, " نزّل نسخة احتياطية أول"),
+      h(Btn, { variant: "ghost", onClick: onBackup }, I.download, " نزّل نسخة احتياطية"),
       h(Btn, { variant: "ghost", onClick: onImport }, I.upload, " استرجاع نسخة"),
-      h("button", { onClick: onReset, className: "inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-bold", style: { background: "var(--red)", color: "#fff", border: "none", cursor: "pointer" } }, I.trash, " مسح كل البيانات (بداية من جديد)")));
+      h("button", { onClick: onReset, className: "inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-bold", style: { background: "transparent", color: "var(--red)", border: "1px solid var(--red)", cursor: "pointer" } }, I.trash, " مسح كل البيانات")));
 }
 
 /* ===================== مصاريف التشغيل + تصدير Excel ملوّن ===================== */
@@ -3284,6 +3421,27 @@ function stampChanges(prev, next) {
   return out;
 }
 
+/* أعلى رقم فاتورة مستخدم (INV-0007 → 7) */
+function maxInvNo(invs) {
+  let m = 0;
+  (invs || []).forEach((x) => { const k = /^INV-(\d+)/.exec((x && x.invoiceNumber) || ""); if (k) m = Math.max(m, Number(k[1])); });
+  return m;
+}
+/* إذا جهازين طلعوا نفس رقم الفاتورة (واحد منهم بدون إنترنت): الأقدم يحتفظ بالرقم، والأحدث ياخذ لاحقة -B / -C */
+function dedupeInvoiceNumbers(invs) {
+  const groups = {};
+  (invs || []).forEach((x) => { if (x && x.invoiceNumber) (groups[x.invoiceNumber] = groups[x.invoiceNumber] || []).push(x); });
+  const fix = {};
+  Object.keys(groups).forEach((no) => {
+    const g = groups[no];
+    if (g.length < 2) return;
+    g.sort((a, b) => String(a.createdAt || "").localeCompare(String(b.createdAt || "")) || String(a.id).localeCompare(String(b.id)));
+    g.slice(1).forEach((x, i) => { fix[x.id] = no + "-" + String.fromCharCode(66 + i); });
+  });
+  if (!Object.keys(fix).length) return invs;
+  const now = nowISO();
+  return invs.map((x) => fix[x.id] ? { ...x, invoiceNumber: fix[x.id], renumberedFrom: x.invoiceNumber, updatedAt: now } : x);
+}
 /* دمج نسختين: كل سجل يأخذ الأحدث، والمحذوف يضل محذوف */
 function mergeDbs(local, remote) {
   if (!remote || !Array.isArray(remote.cars)) return local;
@@ -3307,7 +3465,8 @@ function mergeDbs(local, remote) {
     });
   });
   out.deleted = deleted;
-  out.invoiceCounter = Math.max(Number(local.invoiceCounter) || 0, Number(remote.invoiceCounter) || 0);
+  out.invoices = dedupeInvoiceNumbers(out.invoices);
+  out.invoiceCounter = Math.max(Number(local.invoiceCounter) || 0, Number(remote.invoiceCounter) || 0, maxInvNo(out.invoices));
   const la = local.metaAt || "", ra = remote.metaAt || "";
   if (ra > la) {
     out.garageName = remote.garageName || local.garageName;
@@ -3661,7 +3820,7 @@ function App() {
   const reviewInsp = (id) => up((p) => ({ inspections: p.inspections.map((i) => i.id === id ? { ...i, reportStatus: "reviewed", reviewedAt: (/* @__PURE__ */ new Date()).toISOString() } : i) }));
   const addInv = (data) => {
     up((p) => {
-      const n = (p.invoiceCounter || 0) + 1;
+      const n = Math.max(p.invoiceCounter || 0, maxInvNo(p.invoices)) + 1;
       return { invoiceCounter: n, invoices: [...p.invoices, { id: gid(), invoiceNumber: "INV-" + String(n).padStart(4, "0"), createdAt: (/* @__PURE__ */ new Date()).toISOString(), ...data }] };
     });
     setInvModal(null);
@@ -3770,6 +3929,7 @@ function App() {
     setNotice({ ok: true, text: "\u062A\u0645 \u0645\u0633\u062D \u0643\u0644 \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u2014 \u0627\u0644\u0645\u0648\u0642\u0639 \u062C\u0627\u0647\u0632 \u0645\u0646 \u062C\u062F\u064A\u062F" });
   }
   function exportBackup() {
+    if (role !== "manager") return;
     const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
     const u = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -3780,6 +3940,7 @@ function App() {
     setNotice({ ok: true, text: "\u062A\u0645 \u062A\u0646\u0632\u064A\u0644 \u0627\u0644\u0646\u0633\u062E\u0629 \u0627\u0644\u0627\u062D\u062A\u064A\u0627\u0637\u064A\u0629" });
   }
   function importFile(file) {
+    if (role !== "manager") return;
     const r = new FileReader();
     r.onload = (e) => {
       try {
@@ -3857,7 +4018,7 @@ function App() {
     }, title: "\u0627\u0644\u0625\u0634\u0639\u0627\u0631\u0627\u062A", style: { position: "relative", padding: 8, borderRadius: 8, border: "none", background: "transparent", cursor: "pointer", color: notifCount ? "#F0B67F" : "rgba(255,255,255,.5)", flexShrink: 0 } }, I.bell, notifCount > 0 && /* @__PURE__ */ React.createElement("span", { style: { position: "absolute", top: 2, insetInlineEnd: 2, minWidth: 16, height: 16, padding: "0 3px", borderRadius: 8, fontSize: 12.5, fontWeight: 900, background: dueBookings.length ? "var(--red)" : "var(--amber)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center" } }, notifCount)), role === "manager" && navBtn(view === "dashboard", () => setView("dashboard"), I.dash, "\u0644\u0648\u062D\u0629 \u0627\u0644\u062A\u062D\u0643\u0645", 0), navBtn(view === "cars" || view === "carDetail", () => {
       setView("cars");
       setSelPlate(null);
-    }, I.car, role === "reception" ? "\u0628\u062D\u062B \u0627\u0644\u0633\u064A\u0627\u0631\u0627\u062A" : "\u0627\u0644\u0633\u064A\u0627\u0631\u0627\u062A", 0), (role === "manager" || role === "reception") && navBtn(view === "desk", () => setView("desk"), I.truck, "\u062E\u062F\u0645\u0627\u062A \u0627\u0644\u0627\u0633\u062A\u0642\u0628\u0627\u0644", dueBookings.length), (role === "manager" || role === "reception") && navBtn(view === "reception", () => setView("reception"), I.inbox, "\u062A\u0642\u0627\u0631\u064A\u0631 \u0627\u0644\u0641\u062D\u0635", pendingReports), (role === "manager" || role === "reception") && navBtn(view === "invoices", () => setView("invoices"), I.receipt, "\u0627\u0644\u0641\u0648\u0627\u062A\u064A\u0631", 0), (role === "manager" || role === "reception") && navBtn(view === "garage", () => setView("garage"), I.tag, "\u0633\u064A\u0627\u0631\u0627\u062A \u0627\u0644\u0643\u0631\u0627\u062C", 0), role === "manager" && navBtn(showDbx, () => setShowDbx(true), I.cloud, dbxState.connected ? (dbxState.offline ? "Dropbox \u26A0" : "Dropbox \u00B7 " + syncAgoTxt(dbxState.lastSync, nowTs)) : "\u0631\u0628\u0637 Dropbox", 0), role === "manager" && navBtn(view === "expenses", () => setView("expenses"), I.money, "\u0627\u0644\u0645\u0635\u0627\u0631\u064a\u0641", 0), role === "manager" && navBtn(view === "reports", () => setView("reports"), I.chart, "\u0627\u0644\u0645\u064A\u0632\u0627\u0646\u064A\u0629 \u0648\u0627\u0644\u062A\u0642\u0627\u0631\u064A\u0631", 0), (role === "manager" || role === "reception") && navBtn(view === "calc", () => setView("calc"), I.percent, "\u0627\u0644\u062D\u0627\u0633\u0628\u0629", 0), role === "manager" && navBtn(view === "pricing", () => setView("pricing"), I.calc, "\u0645\u062D\u0644\u0644 \u0627\u0644\u062A\u0633\u0639\u064A\u0631", 0), /* @__PURE__ */ React.createElement("button", { onClick: exportBackup, title: "\u0646\u0633\u062E\u0629 \u0627\u062D\u062A\u064A\u0627\u0637\u064A\u0629", style: { padding: 8, borderRadius: 8, border: "none", background: "transparent", cursor: "pointer", color: "rgba(255,255,255,.5)", flexShrink: 0 } }, I.download), /* @__PURE__ */ React.createElement("button", { onClick: () => fileRef.current && fileRef.current.click(), title: "\u0627\u0633\u062A\u064A\u0631\u0627\u062F", style: { padding: 8, borderRadius: 8, border: "none", background: "transparent", cursor: "pointer", color: "rgba(255,255,255,.5)", flexShrink: 0 } }, I.upload), role === "manager" && /* @__PURE__ */ React.createElement("button", { onClick: () => setShowPins(true), title: "\u0643\u0644\u0645\u0627\u062A \u0627\u0644\u0633\u0631", style: { padding: 8, borderRadius: 8, border: "none", background: "transparent", cursor: "pointer", color: "rgba(255,255,255,.5)", flexShrink: 0 } }, I.lock), role === "manager" && /* @__PURE__ */ React.createElement("button", { onClick: () => setConfirm({ message: "\u0628\u064A\u0646\u0645\u0633\u062D \u0643\u0644 \u0627\u0644\u0633\u064A\u0627\u0631\u0627\u062A \u0648\u0627\u0644\u0635\u064A\u0627\u0646\u0629 \u0648\u0627\u0644\u0641\u062D\u0648\u0635\u0627\u062A \u0648\u0627\u0644\u0641\u0648\u0627\u062A\u064A\u0631 \u0648\u0645\u0644\u0641\u0627\u062A \u0627\u0644\u0639\u0645\u0644\u0627\u0621 \u0645\u0646 Dropbox \u2014 \u064A\u0639\u0646\u064A \u0627\u0644\u0645\u0648\u0642\u0639 \u064A\u0631\u062C\u0639 \u0641\u0627\u0636\u064A \u0645\u062B\u0644 \u0623\u0648\u0644 \u0645\u0631\u0629. \u0643\u0644\u0645\u0627\u062A \u0627\u0644\u0633\u0631 \u0648\u0627\u0633\u0645 \u0627\u0644\u0643\u0631\u0627\u062C \u0628\u064A\u0638\u0644\u0648\u0646. \u0645\u0627 \u064A\u0646\u0631\u062C\u0639 \u0628\u0639\u062F \u0627\u0644\u062A\u0623\u0643\u064A\u062F \u2014 \u0645\u062A\u0623\u0643\u062F\u061F", onConfirm: resetAll }), title: "\u0645\u0633\u062D \u0643\u0644 \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A (\u0628\u062F\u0621 \u0645\u0646 \u062C\u062F\u064A\u062F)", style: { padding: 8, borderRadius: 8, border: "none", background: "transparent", cursor: "pointer", color: "rgba(255,255,255,.5)", flexShrink: 0 } }, I.trash), role === "manager" && /* @__PURE__ */ React.createElement("button", { onClick: () => setShowDbx(true), title: "\u0645\u0632\u0627\u0645\u0646\u0629 Dropbox", style: { padding: 8, borderRadius: 8, border: "none", background: "transparent", cursor: "pointer", color: dbxState.connected ? "#7FD1A8" : "rgba(255,255,255,.5)", flexShrink: 0 } }, I.cloud), /* @__PURE__ */ React.createElement("input", { ref: fileRef, type: "file", accept: "application/json", style: { display: "none" }, onChange: (e) => {
+    }, I.car, role === "reception" ? "\u0628\u062D\u062B \u0627\u0644\u0633\u064A\u0627\u0631\u0627\u062A" : "\u0627\u0644\u0633\u064A\u0627\u0631\u0627\u062A", 0), (role === "manager" || role === "reception") && navBtn(view === "desk", () => setView("desk"), I.truck, "\u062E\u062F\u0645\u0627\u062A \u0627\u0644\u0627\u0633\u062A\u0642\u0628\u0627\u0644", dueBookings.length), (role === "manager" || role === "reception") && navBtn(view === "reception", () => setView("reception"), I.inbox, "\u062A\u0642\u0627\u0631\u064A\u0631 \u0627\u0644\u0641\u062D\u0635", pendingReports), (role === "manager" || role === "reception") && navBtn(view === "invoices", () => setView("invoices"), I.receipt, "\u0627\u0644\u0641\u0648\u0627\u062A\u064A\u0631", 0), (role === "manager" || role === "reception") && navBtn(view === "garage", () => setView("garage"), I.tag, "\u0633\u064A\u0627\u0631\u0627\u062A \u0627\u0644\u0643\u0631\u0627\u062C", 0), role === "manager" && navBtn(showDbx, () => setShowDbx(true), I.cloud, dbxState.connected ? (dbxState.offline ? "Dropbox \u26A0" : "Dropbox \u00B7 " + syncAgoTxt(dbxState.lastSync, nowTs)) : "\u0631\u0628\u0637 Dropbox", 0), role === "manager" && navBtn(view === "expenses", () => setView("expenses"), I.money, "\u0627\u0644\u0645\u0635\u0627\u0631\u064a\u0641", 0), role === "manager" && navBtn(view === "reports", () => setView("reports"), I.chart, "\u0627\u0644\u0645\u064A\u0632\u0627\u0646\u064A\u0629 \u0648\u0627\u0644\u062A\u0642\u0627\u0631\u064A\u0631", 0), (role === "manager" || role === "reception") && navBtn(view === "calc", () => setView("calc"), I.percent, "\u0627\u0644\u062D\u0627\u0633\u0628\u0629", 0), role === "manager" && navBtn(view === "pricing", () => setView("pricing"), I.calc, "\u0645\u062D\u0644\u0644 \u0627\u0644\u062A\u0633\u0639\u064A\u0631", 0), role === "manager" && /* @__PURE__ */ React.createElement("button", { onClick: exportBackup, title: "\u0646\u0633\u062E\u0629 \u0627\u062D\u062A\u064A\u0627\u0637\u064A\u0629", style: { padding: 8, borderRadius: 8, border: "none", background: "transparent", cursor: "pointer", color: "rgba(255,255,255,.5)", flexShrink: 0 } }, I.download), role === "manager" && /* @__PURE__ */ React.createElement("button", { onClick: () => fileRef.current && fileRef.current.click(), title: "\u0627\u0633\u062A\u064A\u0631\u0627\u062F", style: { padding: 8, borderRadius: 8, border: "none", background: "transparent", cursor: "pointer", color: "rgba(255,255,255,.5)", flexShrink: 0 } }, I.upload), role === "manager" && /* @__PURE__ */ React.createElement("button", { onClick: () => setShowPins(true), title: "\u0643\u0644\u0645\u0627\u062A \u0627\u0644\u0633\u0631", style: { padding: 8, borderRadius: 8, border: "none", background: "transparent", cursor: "pointer", color: "rgba(255,255,255,.5)", flexShrink: 0 } }, I.lock), role === "manager" && /* @__PURE__ */ React.createElement("button", { onClick: () => setConfirm({ message: "\u0628\u064A\u0646\u0645\u0633\u062D \u0643\u0644 \u0627\u0644\u0633\u064A\u0627\u0631\u0627\u062A \u0648\u0627\u0644\u0635\u064A\u0627\u0646\u0629 \u0648\u0627\u0644\u0641\u062D\u0648\u0635\u0627\u062A \u0648\u0627\u0644\u0641\u0648\u0627\u062A\u064A\u0631 \u0648\u0645\u0644\u0641\u0627\u062A \u0627\u0644\u0639\u0645\u0644\u0627\u0621 \u0645\u0646 Dropbox \u2014 \u064A\u0639\u0646\u064A \u0627\u0644\u0645\u0648\u0642\u0639 \u064A\u0631\u062C\u0639 \u0641\u0627\u0636\u064A \u0645\u062B\u0644 \u0623\u0648\u0644 \u0645\u0631\u0629. \u0643\u0644\u0645\u0627\u062A \u0627\u0644\u0633\u0631 \u0648\u0627\u0633\u0645 \u0627\u0644\u0643\u0631\u0627\u062C \u0628\u064A\u0638\u0644\u0648\u0646. \u0645\u0627 \u064A\u0646\u0631\u062C\u0639 \u0628\u0639\u062F \u0627\u0644\u062A\u0623\u0643\u064A\u062F \u2014 \u0645\u062A\u0623\u0643\u062F\u061F", onConfirm: resetAll }), title: "\u0645\u0633\u062D \u0643\u0644 \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A (\u0628\u062F\u0621 \u0645\u0646 \u062C\u062F\u064A\u062F)", style: { padding: 8, borderRadius: 8, border: "none", background: "transparent", cursor: "pointer", color: "rgba(255,255,255,.5)", flexShrink: 0 } }, I.trash), role === "manager" && /* @__PURE__ */ React.createElement("button", { onClick: () => setShowDbx(true), title: "\u0645\u0632\u0627\u0645\u0646\u0629 Dropbox", style: { padding: 8, borderRadius: 8, border: "none", background: "transparent", cursor: "pointer", color: dbxState.connected ? "#7FD1A8" : "rgba(255,255,255,.5)", flexShrink: 0 } }, I.cloud), /* @__PURE__ */ React.createElement("input", { ref: fileRef, type: "file", accept: "application/json", style: { display: "none" }, onChange: (e) => {
       const f = e.target.files && e.target.files[0];
       if (f) importFile(f);
       e.target.value = "";
@@ -4212,16 +4373,26 @@ function InvForm({ invModal, setInvModal, selCar, findCar, carServices, updInv, 
       setErr("\u0623\u0636\u0641 \u0628\u0646\u062F \u0648\u0627\u062D\u062F \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644");
       return;
     }
+    let allPays = pays;
+    const pendAmt = Number(payAmt);
+    if (!internal && pendAmt > 0) {
+      if (payMethod === "\u0623\u062E\u0631\u0649" && !payOther.trim()) {
+        setErr("\u0627\u0643\u062A\u0628 \u0637\u0631\u064A\u0642\u0629 \u0627\u0644\u062F\u0641\u0639");
+        return;
+      }
+      allPays = [...pays, { amount: pendAmt, method: methodName(), date: (/* @__PURE__ */ new Date()).toISOString().slice(0, 10) }];
+    }
+    const paidAll = allPays.reduce((a, x) => a + (Number(x.amount) || 0), 0);
     const p = {
       plate,
       date,
       internal,
       items: clean.map((it) => ({ description: it.description.trim(), qty: Number(it.qty) || 1, unitPrice: Number(it.unitPrice) || 0, section: internal ? "parts" : it.section || "parts" })),
       discounts: { parts: Number(pd) || 0, labor: internal ? 0 : Number(ld) || 0 },
-      payments: internal ? [] : pays.map((x) => ({ amount: Number(x.amount) || 0, method: x.method || "\u0643\u0627\u0634", date: x.date })),
+      payments: internal ? [] : allPays.map((x) => ({ amount: Number(x.amount) || 0, method: x.method || "\u0643\u0627\u0634", date: x.date })),
       images,
       notes,
-      paid: internal ? true : total > 0 && paidSoFar >= total - 5e-4
+      paid: internal ? true : total > 0 && paidAll >= total - 5e-4
     };
     editing ? updInv(d.id, p) : addInv(p);
   };
@@ -4303,7 +4474,7 @@ function DropboxModal({ state, setState, db, setDb, skipNextPush, setNotice, onC
     setState((x) => ({ ...x, connected: false, lastSync: null }));
     setNotice({ ok: true, text: "\u062A\u0645 \u0641\u0635\u0644 Dropbox \u2014 \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0628\u0627\u0642\u064A\u0629 \u0628\u0627\u0644\u062C\u0647\u0627\u0632" });
   };
-  return /* @__PURE__ */ React.createElement(Modal, { title: "\u0645\u0632\u0627\u0645\u0646\u0629 Dropbox", onClose }, !state.connected ? /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "text-sm mb-3", style: { lineHeight: 1.8 } }, "\u0627\u0636\u063A\u0637 \u0632\u0631 \u0627\u0644\u0631\u0628\u0637 \u062A\u062D\u062A \u062B\u0645 Allow \u2014 \u0648\u0647\u0630\u0627 \u0643\u0644 \u0634\u064A. \u0628\u0639\u062F\u0647\u0627 \u0643\u0644 \u0627\u0644\u0623\u062C\u0647\u0632\u0629 \u062A\u0634\u0648\u0641 \u0646\u0641\u0633 \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0648\u0627\u0644\u0635\u0648\u0631 \u062A\u0644\u0642\u0627\u0626\u064A\u0627\u064B."), !isHttp && /* @__PURE__ */ React.createElement("div", { className: "rounded-lg p-3 mb-3 text-sm", style: { background: "var(--amber-bg)", color: "var(--amber-dark)" } }, I.info, " \u0627\u0644\u0631\u0628\u0637 \u064A\u0634\u062A\u063A\u0644 \u0641\u0642\u0637 \u0644\u0645\u0627 \u064A\u0643\u0648\u0646 \u0627\u0644\u0645\u0648\u0642\u0639 \u0645\u0646\u0634\u0648\u0631 (\u0631\u0627\u0628\u0637 https \u0645\u062B\u0644 GitHub Pages) \u2014 \u0645\u0648 \u0645\u0646 \u0645\u0644\u0641 \u0645\u0641\u062A\u0648\u062D \u0645\u0628\u0627\u0634\u0631\u0629."), /* @__PURE__ */ React.createElement(Field, { label: "App Key (\u0645\u0646 Dropbox App Console)" }, /* @__PURE__ */ React.createElement(TInput, { value: appKey, onChange: (e) => setAppKey(e.target.value), dir: "ltr", placeholder: "xxxxxxxxxxxxxxx" })), /* @__PURE__ */ React.createElement("div", { className: "rounded-lg p-3 mb-4 text-xs", style: { background: "var(--bg)", color: "var(--ink-soft)", lineHeight: 1.9 } }, /* @__PURE__ */ React.createElement("b", null, "\u0645\u0644\u0627\u062D\u0638\u0629:"), " \u0627\u0644\u0645\u0641\u062A\u0627\u062D \u0645\u062D\u0641\u0648\u0638 \u062F\u0627\u062E\u0644 \u0627\u0644\u0645\u0648\u0642\u0639 \u2014 \u0645\u0627 \u062A\u062D\u062A\u0627\u062C \u062A\u063A\u064A\u0631\u0647. \u0643\u0644 \u062C\u0647\u0627\u0632 \u064A\u0631\u0628\u0637 \u0645\u0631\u0629 \u0648\u062D\u062F\u0629 \u0641\u0642\u0637\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u064A\u0638\u0644 \u0645\u0631\u0628\u0648\u0637."), /* @__PURE__ */ React.createElement(Btn, { variant: "primary", onClick: connect, className: "w-full", disabled: !isHttp }, I.cloud, " \u0631\u0628\u0637 Dropbox")) : /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-2 rounded-lg p-3 mb-4 text-sm font-bold", style: { background: "var(--green-bg)", color: "var(--green)" } }, I.check, " \u0645\u062A\u0635\u0644 \u0628\u0640 Dropbox", state.lastSync ? /* @__PURE__ */ React.createElement("span", { className: "text-xs font-normal", style: { color: "var(--ink-soft)" } }, " \u2014 \u0622\u062E\u0631 \u0645\u0632\u0627\u0645\u0646\u0629 ", new Date(state.lastSync).toLocaleTimeString("ar-KW")) : null), /* @__PURE__ */ React.createElement("p", { className: "text-xs mb-4", style: { color: "var(--ink-soft)", lineHeight: 1.8 } }, "\u0643\u0644 \u0634\u064A \u062A\u0644\u0642\u0627\u0626\u064A: \u0627\u0644\u0645\u0648\u0642\u0639 \u064A\u0633\u0648\u064A \u0645\u062C\u0644\u062F \u0644\u0643\u0644 \u0639\u0645\u064A\u0644 \u0628\u0631\u0642\u0645 \u062A\u0644\u0641\u0648\u0646\u0647 \u062F\u0627\u062E\u0644 \u0645\u062C\u0644\u062F \u0627\u0644\u0639\u0645\u0644\u0627\u0621\u060C \u0648\u062F\u0627\u062E\u0644\u0647 \u0645\u062C\u0644\u062F \u0644\u0643\u0644 \u0633\u064A\u0627\u0631\u0629 \u0641\u064A\u0647 (\u0645\u0644\u0641 \u0627\u0644\u0633\u064A\u0627\u0631\u0629) \u0628\u0643\u0644 \u0627\u0644\u0635\u064A\u0627\u0646\u0629 \u0648\u0627\u0644\u0641\u062D\u0648\u0635\u0627\u062A \u0648\u0627\u0644\u0641\u0648\u0627\u062A\u064A\u0631 \u0648\u0627\u0644\u0635\u0648\u0631."), h("pre", { dir: "ltr", style: { margin: "0 0 14px", padding: 10, background: "var(--bg)", borderRadius: 10, fontSize: 13.1, lineHeight: 1.7, overflowX: "auto", color: "var(--ink-soft)", fontFamily: "monospace" } }, "/db.json\n/\u0627\u0644\u0639\u0645\u0644\u0627\u0621/\n   \u2514\u2500 965 99887766 - 290010112345 - \u0627\u0633\u0645 \u0627\u0644\u0639\u0645\u064a\u0644/\n        \u251c\u2500 \u0627\u0644\u0641\u0647\u0631\u0633.html\n        \u2514\u2500 12345 - \u062a\u0648\u064a\u0648\u062a\u0627 \u0644\u0627\u0646\u062f\u0643\u0631\u0648\u0632\u0631/\n             \u251c\u2500 \u0645\u0644\u0641 \u0627\u0644\u0633\u064a\u0627\u0631\u0629.html\n             \u251c\u2500 \u0627\u0644\u0641\u0648\u0627\u062a\u064a\u0631/INV-0001 - 2026-09-04.html\n             \u251c\u2500 \u062a\u0642\u0627\u0631\u064a\u0631 \u0627\u0644\u0641\u062d\u0635/...\n             \u2514\u2500 \u0627\u0644\u0635\u0648\u0631/..."), /* @__PURE__ */ React.createElement("div", { className: "grid grid-cols-2 gap-2 mb-3" }, /* @__PURE__ */ React.createElement(Btn, { variant: "steel", onClick: pushNow, disabled: !!busy }, busy === "push" ? "..." : /* @__PURE__ */ React.createElement(React.Fragment, null, I.upload, " \u0627\u0631\u0641\u0639 \u0627\u0644\u0622\u0646")), /* @__PURE__ */ React.createElement(Btn, { variant: "ghost", onClick: pullNow, disabled: !!busy }, busy === "pull" ? "..." : /* @__PURE__ */ React.createElement(React.Fragment, null, I.download, " \u0627\u0633\u062D\u0628 \u0627\u0644\u0622\u0646"))), /* @__PURE__ */ React.createElement(Btn, { variant: "danger", onClick: disconnect, className: "w-full" }, "\u0641\u0635\u0644 \u0627\u0644\u062D\u0633\u0627\u0628")));
+  return /* @__PURE__ */ React.createElement(Modal, { title: "\u0645\u0632\u0627\u0645\u0646\u0629 Dropbox", onClose }, !state.connected ? /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "text-sm mb-3", style: { lineHeight: 1.8 } }, "\u0627\u0636\u063A\u0637 \u0632\u0631 \u0627\u0644\u0631\u0628\u0637 \u062A\u062D\u062A \u062B\u0645 Allow \u2014 \u0648\u0647\u0630\u0627 \u0643\u0644 \u0634\u064A. \u0628\u0639\u062F\u0647\u0627 \u0643\u0644 \u0627\u0644\u0623\u062C\u0647\u0632\u0629 \u062A\u0634\u0648\u0641 \u0646\u0641\u0633 \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0648\u0627\u0644\u0635\u0648\u0631 \u062A\u0644\u0642\u0627\u0626\u064A\u0627\u064B."), !isHttp && /* @__PURE__ */ React.createElement("div", { className: "rounded-lg p-3 mb-3 text-sm", style: { background: "var(--amber-bg)", color: "var(--amber-dark)" } }, I.info, " \u0627\u0644\u0631\u0628\u0637 \u064A\u0634\u062A\u063A\u0644 \u0641\u0642\u0637 \u0644\u0645\u0627 \u064A\u0643\u0648\u0646 \u0627\u0644\u0645\u0648\u0642\u0639 \u0645\u0646\u0634\u0648\u0631 (\u0631\u0627\u0628\u0637 https \u0645\u062B\u0644 GitHub Pages) \u2014 \u0645\u0648 \u0645\u0646 \u0645\u0644\u0641 \u0645\u0641\u062A\u0648\u062D \u0645\u0628\u0627\u0634\u0631\u0629."), /* @__PURE__ */ React.createElement(Field, { label: "App Key (\u0645\u0646 Dropbox App Console)" }, /* @__PURE__ */ React.createElement(TInput, { value: appKey, onChange: (e) => setAppKey(e.target.value), dir: "ltr", placeholder: "xxxxxxxxxxxxxxx" })), /* @__PURE__ */ React.createElement("div", { className: "rounded-lg p-3 mb-4 text-xs", style: { background: "var(--bg)", color: "var(--ink-soft)", lineHeight: 1.9 } }, /* @__PURE__ */ React.createElement("b", null, "\u0645\u0644\u0627\u062D\u0638\u0629:"), " \u0627\u0644\u0645\u0641\u062A\u0627\u062D \u0645\u062D\u0641\u0648\u0638 \u062F\u0627\u062E\u0644 \u0627\u0644\u0645\u0648\u0642\u0639 \u2014 \u0645\u0627 \u062A\u062D\u062A\u0627\u062C \u062A\u063A\u064A\u0631\u0647. \u0643\u0644 \u062C\u0647\u0627\u0632 \u064A\u0631\u0628\u0637 \u0645\u0631\u0629 \u0648\u062D\u062F\u0629 \u0641\u0642\u0637\u060C \u0648\u0628\u0639\u062F\u0647\u0627 \u064A\u0638\u0644 \u0645\u0631\u0628\u0648\u0637."), /* @__PURE__ */ React.createElement(Btn, { variant: "primary", onClick: connect, className: "w-full", disabled: !isHttp }, I.cloud, " \u0631\u0628\u0637 Dropbox")) : /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { className: "flex items-center gap-2 rounded-lg p-3 mb-4 text-sm font-bold", style: { background: "var(--green-bg)", color: "var(--green)" } }, I.check, " \u0645\u062A\u0635\u0644 \u0628\u0640 Dropbox", state.lastSync ? /* @__PURE__ */ React.createElement("span", { className: "text-xs font-normal", style: { color: "var(--ink-soft)" } }, " \u2014 \u0622\u062E\u0631 \u0645\u0632\u0627\u0645\u0646\u0629 ", new Date(state.lastSync).toLocaleTimeString(window.__LANG === "en" ? "en-GB" : "ar-KW")) : null), /* @__PURE__ */ React.createElement("p", { className: "text-xs mb-4", style: { color: "var(--ink-soft)", lineHeight: 1.8 } }, "\u0643\u0644 \u0634\u064A \u062A\u0644\u0642\u0627\u0626\u064A: \u0627\u0644\u0645\u0648\u0642\u0639 \u064A\u0633\u0648\u064A \u0645\u062C\u0644\u062F \u0644\u0643\u0644 \u0639\u0645\u064A\u0644 \u0628\u0631\u0642\u0645 \u062A\u0644\u0641\u0648\u0646\u0647 \u062F\u0627\u062E\u0644 \u0645\u062C\u0644\u062F \u0627\u0644\u0639\u0645\u0644\u0627\u0621\u060C \u0648\u062F\u0627\u062E\u0644\u0647 \u0645\u062C\u0644\u062F \u0644\u0643\u0644 \u0633\u064A\u0627\u0631\u0629 \u0641\u064A\u0647 (\u0645\u0644\u0641 \u0627\u0644\u0633\u064A\u0627\u0631\u0629) \u0628\u0643\u0644 \u0627\u0644\u0635\u064A\u0627\u0646\u0629 \u0648\u0627\u0644\u0641\u062D\u0648\u0635\u0627\u062A \u0648\u0627\u0644\u0641\u0648\u0627\u062A\u064A\u0631 \u0648\u0627\u0644\u0635\u0648\u0631."), h("pre", { dir: "ltr", style: { margin: "0 0 14px", padding: 10, background: "var(--bg)", borderRadius: 10, fontSize: 13.1, lineHeight: 1.7, overflowX: "auto", color: "var(--ink-soft)", fontFamily: "monospace" } }, "/db.json\n/\u0627\u0644\u0639\u0645\u0644\u0627\u0621/\n   \u2514\u2500 965 99887766 - 290010112345 - \u0627\u0633\u0645 \u0627\u0644\u0639\u0645\u064a\u0644/\n        \u251c\u2500 \u0627\u0644\u0641\u0647\u0631\u0633.html\n        \u2514\u2500 12345 - \u062a\u0648\u064a\u0648\u062a\u0627 \u0644\u0627\u0646\u062f\u0643\u0631\u0648\u0632\u0631/\n             \u251c\u2500 \u0645\u0644\u0641 \u0627\u0644\u0633\u064a\u0627\u0631\u0629.html\n             \u251c\u2500 \u0627\u0644\u0641\u0648\u0627\u062a\u064a\u0631/INV-0001 - 2026-09-04.html\n             \u251c\u2500 \u062a\u0642\u0627\u0631\u064a\u0631 \u0627\u0644\u0641\u062d\u0635/...\n             \u2514\u2500 \u0627\u0644\u0635\u0648\u0631/..."), /* @__PURE__ */ React.createElement("div", { className: "grid grid-cols-2 gap-2 mb-3" }, /* @__PURE__ */ React.createElement(Btn, { variant: "steel", onClick: pushNow, disabled: !!busy }, busy === "push" ? "..." : /* @__PURE__ */ React.createElement(React.Fragment, null, I.upload, " \u0627\u0631\u0641\u0639 \u0627\u0644\u0622\u0646")), /* @__PURE__ */ React.createElement(Btn, { variant: "ghost", onClick: pullNow, disabled: !!busy }, busy === "pull" ? "..." : /* @__PURE__ */ React.createElement(React.Fragment, null, I.download, " \u0627\u0633\u062D\u0628 \u0627\u0644\u0622\u0646"))), /* @__PURE__ */ React.createElement(Btn, { variant: "danger", onClick: disconnect, className: "w-full" }, "\u0641\u0635\u0644 \u0627\u0644\u062D\u0633\u0627\u0628")));
 }
 function PinSetup({ garageName, onSave }) {
   const [pins, setPins] = useState({ reception: "", employee: "", manager: "" });
