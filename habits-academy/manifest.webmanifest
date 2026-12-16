@@ -1,0 +1,42 @@
+{
+ "name": "أكاديمية العادات",
+ "short_name": "العادات",
+ "lang": "ar",
+ "dir": "rtl",
+ "description": "دورة تفاعلية باللهجة الكويتية لبناء العادات، مع لوحة يومية لمتابعة عاداتك.",
+ "start_url": "my-habits.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0f172a",
+ "theme_color": "#0f172a",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "عاداتي",
+   "url": "my-habits.html"
+  },
+  {
+   "name": "المقدمة",
+   "url": "index.html"
+  }
+ ]
+}
